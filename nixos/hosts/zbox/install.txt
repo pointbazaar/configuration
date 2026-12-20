@@ -1,0 +1,18 @@
+# from-scratch install
+
+# git clone https://github.com/pointbazaar/configuration ~/configuration
+
+cd ~/configuration/nixos
+
+# partition and format the disk
+
+nix run github:nix-community/disko -- \
+  --mode destroy,format,mount ./hosts/zbox/disko.nix
+
+nixos-install --flake .#zbox --root /mnt
+
+# poweroff and remove install medium
+
+# poweroff
+
+# verify login and ssh

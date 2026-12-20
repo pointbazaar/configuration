@@ -39,3 +39,6 @@ nixos-install --flake /mnt/etc/nixos#zbox
 poweroff
 
 # remove install medium
+
+# install worked, just needed 'passwd alex'
+
