@@ -9,6 +9,7 @@
 
   zbox = {
     imports = [
+      disko.nixosModules.disko
       ./hosts/zbox/configuration.nix
     ];
 
