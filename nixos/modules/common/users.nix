@@ -1,0 +1,11 @@
+{ ... }:
+
+{
+  users.users.alex = {
+    isNormalUser = true;
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+    ];
+  };
+}
