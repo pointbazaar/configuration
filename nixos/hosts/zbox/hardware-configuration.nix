@@ -13,18 +13,7 @@
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
-  fileSystems."/" =
-    { device = "/dev/mapper/cryptroot";
-      fsType = "ext4";
-    };
-
   boot.initrd.luks.devices."cryptroot".device = "/dev/disk/by-uuid/2d9548b2-b241-4dfd-996d-7a7fed676e3d";
-
-  fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/470C-8C0D";
-      fsType = "vfat";
-      options = [ "fmask=0077" "dmask=0077" ];
-    };
 
   swapDevices = [ ];
 
