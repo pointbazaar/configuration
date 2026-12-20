@@ -1,12 +1,18 @@
-# from-scratch install
+# from-scratch install using only nixos-installer minimal
+# and the existing configs. requires a wired internet connection.
 
-# git clone https://github.com/pointbazaar/configuration ~/configuration
+sudo su
+
+git clone https://github.com/pointbazaar/configuration ~/configuration
 
 cd ~/configuration/nixos
 
 # partition and format the disk
 
-nix run github:nix-community/disko -- \
+nix run \
+  --extra-experimental-features nix-command \
+  --extra-experimental-features flakes \
+  github:nix-community/disko -- \
   --mode destroy,format,mount ./hosts/zbox/disko.nix
 
 nixos-install --flake .#zbox --root /mnt
