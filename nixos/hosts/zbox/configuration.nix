@@ -66,14 +66,13 @@
 
   security.sudo.wheelNeedsPassword = true;
 
-  # programs.firefox.enable = true;
+  programs.firefox.enable = true;
 
-  # List packages installed in system profile.
-  # You can use https://search.nixos.org/ to find more packages (and options).
-  # environment.systemPackages = with pkgs; [
-  #   vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #   wget
-  # ];
+  programs.hyprland = {
+    enable = true;
+    withUWSM = true;
+    xwayland.enable = true;
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
@@ -102,9 +101,20 @@
     wget
     pciutils
     usbutils
+    kitty
+    screenfetch
+    unzip
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
+
+  programs.git = {
+    enable = true;
+    config.user = {
+      name = "Alexander Hansen";
+      email = "alex23667@gmail.com";
+    };
+  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

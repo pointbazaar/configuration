@@ -1,0 +1,3 @@
+
+running the nix related commands in subdirectories may result in errors
+as they cannot resolve or consider some input configurations.
