@@ -90,6 +90,10 @@
     screenfetch
     unzip
     hyprlock
+    opencode
+    meson
+    gcc
+    clang
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
