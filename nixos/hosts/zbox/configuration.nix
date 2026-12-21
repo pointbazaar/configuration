@@ -121,6 +121,8 @@
       ninja
       clang-tools
       unzip
+      curl
+      python313
     ];
 
     instances = {
@@ -133,6 +135,10 @@
 
       PackList = {
         url = "https://github.com/acfmhansen-a11y/PackList";
+      };
+
+      PyraMentis = {
+        url = "https://github.com/FranknFurther-afk/PyraMentis";
       };
 
       # One entry per GitHub organization (or repository). Each entry reads
