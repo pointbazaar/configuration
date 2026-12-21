@@ -11,6 +11,7 @@
       ./disko.nix
       ../../modules/common/nix.nix
       ../../modules/common/users.nix
+      ../../modules/github-runners.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -94,6 +95,7 @@
     meson
     gcc
     clang
+    clang-tools
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
@@ -105,6 +107,46 @@
       email = "alex23667@gmail.com";
     };
   };
+
+  # Self-hosted GitHub Actions runners. See ./github-runners.md for adding
+  # organizations/repositories and provisioning their token files.
+  my.github-runners = {
+    enable = true;
+    extraLabels = [
+      "nixos"
+      "zbox"
+    ];
+
+    instances = {
+      # Repository-level runner (pointbazaar is a personal account, so there
+      # is no account-wide runner scope). Expects its PAT in
+      # /var/lib/github-runners/tokens/libsubtractive.token.
+      libsubtractive = {
+        url = "https://github.com/pointbazaar/libsubtractive";
+        extraPackages = with pkgs; [
+          meson
+          ninja
+          clang-tools
+        ];
+      };
+
+      # One entry per GitHub organization (or repository). Each entry reads
+      # its PAT from /var/lib/github-runners/tokens/<entry>.token unless
+      # `tokenFile` is set explicitly. Example:
+      #
+      # my-org = {
+      #   url = "https://github.com/my-org";
+      #   count = 2;             # optional, default 1
+      #   extraLabels = [ "gpu" ]; # optional
+      #   docker = true;         # optional, needed for container jobs; grants host root!
+      # };
+    };
+  };
+
+  # Allow workflows to execute dynamically linked binaries they download
+  # (e.g. language setup actions). Add libraries via
+  # `programs.nix-ld.libraries` if a workflow needs them.
+  programs.nix-ld.enable = true;
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
