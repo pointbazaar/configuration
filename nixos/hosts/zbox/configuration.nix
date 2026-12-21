@@ -18,6 +18,16 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # 16 GiB swapfile matching the 16 GiB of RAM. It lives on the LUKS-encrypted
+  # root filesystem (so it is encrypted at rest) and uses 16 GiB of the ~1.7 TiB
+  # free space. Created automatically on first activation.
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 16384; # MiB
+    }
+  ];
+
   networking.hostName = "zbox"; # Define your hostname.
 
   # Configure network connections interactively with nmcli or nmtui.
