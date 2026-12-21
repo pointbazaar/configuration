@@ -184,6 +184,12 @@ in
           extraPackages = cfg.extraPackages ++ runner.extraPackages ++ lib.optional runner.docker pkgs.docker;
           ephemeral = cfg.ephemeral;
           replace = cfg.replace;
+          # Ephemeral runners re-register on every start, so the token file
+          # must always be a PAT. Forcing `access` makes a one-hour runner
+          # registration token fail immediately instead of working until it
+          # expires and then returning a confusing 404 from the registration
+          # endpoint on a later restart.
+          tokenType = "access";
           serviceOverrides =
             mergedOverrides
             // lib.optionalAttrs runner.docker {

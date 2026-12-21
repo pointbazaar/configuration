@@ -116,6 +116,12 @@
       "nixos"
       "zbox"
     ];
+    extraPackages = with pkgs; [
+      meson
+      ninja
+      clang-tools
+      unzip
+    ];
 
     instances = {
       # Repository-level runner (pointbazaar is a personal account, so there
@@ -123,11 +129,10 @@
       # /var/lib/github-runners/tokens/libsubtractive.token.
       libsubtractive = {
         url = "https://github.com/pointbazaar/libsubtractive";
-        extraPackages = with pkgs; [
-          meson
-          ninja
-          clang-tools
-        ];
+      };
+
+      PackList = {
+        url = "https://github.com/acfmhansen-a11y/PackList";
       };
 
       # One entry per GitHub organization (or repository). Each entry reads
