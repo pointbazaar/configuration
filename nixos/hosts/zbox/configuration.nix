@@ -104,6 +104,7 @@
     screenfetch
     unzip
     hyprlock
+    hyprlauncher
     waybar
     opencode
     meson
