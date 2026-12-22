@@ -119,9 +119,13 @@
 
   programs.git = {
     enable = true;
-    config.user = {
-      name = "Alexander Hansen";
-      email = "alex23667@gmail.com";
+    config = {
+      user = {
+        name = "Alexander Hansen";
+        email = "alex23667@gmail.com";
+      };
+      init.defaultBranch = "master";
+      core.editor = "vim";
     };
   };
 
