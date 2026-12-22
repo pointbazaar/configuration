@@ -95,12 +95,14 @@
     htop
     curl
     wget
+    ripgrep
     pciutils
     usbutils
     kitty
     screenfetch
     unzip
     hyprlock
+    waybar
     opencode
     meson
     gcc
