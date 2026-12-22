@@ -107,6 +107,7 @@
     waybar
     opencode
     meson
+    ninja
     gcc
     clang
     clang-tools
