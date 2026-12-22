@@ -96,6 +96,8 @@
     curl
     wget
     ripgrep
+    tree
+    lf
     pciutils
     usbutils
     kitty
@@ -108,6 +110,7 @@
     gcc
     clang
     clang-tools
+    valijson
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
