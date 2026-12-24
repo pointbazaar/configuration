@@ -112,7 +112,10 @@
     gcc
     clang
     clang-tools
+    # json-schema validation for C++
     valijson
+    # template engine for C++
+    inja
   ];
 
   nixpkgs.hostPlatform = "x86_64-linux";
@@ -160,6 +163,7 @@
 
       PyraMentis = {
         url = "https://github.com/FranknFurther-afk/PyraMentis";
+        extraPackages = [pkgs.jdk17];
       };
 
       # One entry per GitHub organization (or repository). Each entry reads
@@ -173,6 +177,10 @@
       #   docker = true;         # optional, needed for container jobs; grants host root!
       # };
     };
+  };
+
+  services.github-runners.PyraMentis.extraEnvironment = {
+    JAVA_HOME = pkgs.jdk17.home;
   };
 
   # Allow workflows to execute dynamically linked binaries they download
