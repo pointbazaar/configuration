@@ -136,6 +136,14 @@
   # organizations/repositories and provisioning their token files.
   my.github-runners = {
     enable = true;
+    # Retry runner startup after failures (for example when the machine boots
+    # without network connectivity) instead of leaving the unit failed. The
+    # 30s delay is longer than the default systemd start-limit window (10s),
+    # so retries are not throttled.
+    serviceOverrides = {
+      Restart = lib.mkForce "always";
+      RestartSec = "30s";
+    };
     extraLabels = [
       "nixos"
       "zbox"
